@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 const defaults: Record<string, string> = {
   "200": "Success. The response body contains the requested data.",
   "201": "Created. The response body contains the new resource.",
+  "202": "Accepted. The request will be processed asynchronously.",
   "204": "Success. There is no response body.",
+  "304": "Not modified. Use your cached copy.",
   "400": "Bad request. The request is malformed or a parameter is invalid.",
   "401": "Unauthorized. The API key is missing or invalid.",
   "403": "Forbidden. Your API key doesn't have access to this resource.",
@@ -14,6 +16,8 @@ const defaults: Record<string, string> = {
   "422": "Unprocessable. Validation failed; see the error details.",
   "429": "Too many requests. Slow down and retry after the indicated time.",
   "500": "Server error. Something went wrong on our side.",
+  "502": "Bad gateway. A temporary upstream problem; retry shortly.",
+  "503": "Service unavailable. We're temporarily down or overloaded; retry shortly.",
 };
 
 const toneStyles: Record<StatusTone, string> = {
@@ -33,10 +37,18 @@ function toneFor(status: number | string): StatusTone {
   return "neutral";
 }
 
-export function Responses({ responses, supportFor }: { responses: ResponseStatus[]; supportFor?: string }) {
+export function Responses({
+  responses,
+  supportFor,
+  heading: H = "h4",
+}: {
+  responses: ResponseStatus[];
+  supportFor?: string;
+  heading?: "h3" | "h4";
+}) {
   return (
     <div className="mt-8">
-      <h4 className="border-b border-border pb-2 text-sm font-semibold">Responses</h4>
+      <H className="border-b border-border pb-2 text-sm font-semibold">Responses</H>
       <ul className="divide-y divide-border">
         {responses.map((r) => (
           <li key={String(r.status)} className="flex items-start gap-3 py-3">

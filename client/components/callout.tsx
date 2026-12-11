@@ -8,7 +8,7 @@ export function Callout({ tone = "info", title, children }: { tone?: "info" | "w
   return (
     <div
       className={cn(
-        "not-prose my-6 flex gap-3 rounded-lg border p-4 text-sm",
+        "my-6 flex gap-3 rounded-lg border p-4 text-sm",
         tone === "warning"
           ? "border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-100"
           : "border-accent/25 bg-accent/[0.07] text-foreground",

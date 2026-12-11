@@ -31,6 +31,8 @@ function requestSamples(method: string, path: string, body?: object): CodeSample
   const curlBody = body ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(body)}'` : "";
   const jsBody = body ? `,\n  body: JSON.stringify(${json(body).replace(/\n/g, "\n  ")}),` : "";
   const jsHeaders = body ? `\n    "Content-Type": "application/json",` : "";
+  // DELETE returns 204 No Content, so there's no JSON to parse.
+  const jsResult = method === "DELETE" ? `if (!res.ok) throw new Error(\`Request failed: \${res.status}\`);` : "const data = await res.json();";
   const csBody = body
     ? `\n    Content = JsonContent.Create(new\n    {\n${Object.entries(body)
         .map(([k, v]) => `        ${k} = ${JSON.stringify(v)},`)
@@ -46,7 +48,7 @@ function requestSamples(method: string, path: string, body?: object): CodeSample
     {
       label: "JavaScript",
       lang: "js",
-      code: `const res = await fetch("${url}", {\n  method: "${method}",\n  headers: {\n    Authorization: \`Bearer \${process.env.API_KEY}\`,${jsHeaders}\n  }${jsBody}\n});\nconst data = await res.json();`,
+      code: `const res = await fetch("${url}", {\n  method: "${method}",\n  headers: {\n    Authorization: \`Bearer \${process.env.API_KEY}\`,${jsHeaders}\n  }${jsBody}\n});\n${jsResult}`,
     },
     {
       label: "C#",

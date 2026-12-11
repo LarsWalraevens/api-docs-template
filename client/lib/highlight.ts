@@ -8,6 +8,7 @@ export async function highlight(code: string, lang: string): Promise<string> {
   try {
     return await codeToHtml(code, { lang, theme: THEME });
   } catch {
+    console.warn(`[api-docs] Unknown code language "${lang}", rendering as plain text. See https://shiki.style/languages`);
     return codeToHtml(code, { lang: "text", theme: THEME });
   }
 }

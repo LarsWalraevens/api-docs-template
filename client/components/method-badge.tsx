@@ -7,6 +7,8 @@ const styles: Record<HttpMethod, string> = {
   PUT: "bg-amber-500/10 text-amber-700 ring-amber-600/20 dark:text-amber-300 dark:ring-amber-400/30",
   PATCH: "bg-violet-500/10 text-violet-700 ring-violet-600/20 dark:text-violet-300 dark:ring-violet-400/30",
   DELETE: "bg-rose-500/10 text-rose-700 ring-rose-600/20 dark:text-rose-300 dark:ring-rose-400/30",
+  HEAD: "bg-slate-500/10 text-slate-700 ring-slate-600/20 dark:text-slate-300 dark:ring-slate-400/30",
+  OPTIONS: "bg-slate-500/10 text-slate-700 ring-slate-600/20 dark:text-slate-300 dark:ring-slate-400/30",
 };
 
 export function MethodBadge({ method, size = "md" }: { method: HttpMethod; size?: "sm" | "md" }) {

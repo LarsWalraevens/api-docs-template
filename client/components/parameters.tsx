@@ -8,7 +8,7 @@ const headings: Record<ParamLocation, string> = {
 };
 const order: ParamLocation[] = ["path", "query", "header", "body"];
 
-export function Parameters({ params }: { params: Param[] }) {
+export function Parameters({ params, heading: H = "h4" }: { params: Param[]; heading?: "h3" | "h4" }) {
   return (
     <>
       {order.map((loc) => {
@@ -17,7 +17,7 @@ export function Parameters({ params }: { params: Param[] }) {
         if (!list.length) return null;
         return (
           <div key={loc} className="mt-8">
-            <h4 className="border-b border-border pb-2 text-sm font-semibold">{headings[loc]}</h4>
+            <H className="border-b border-border pb-2 text-sm font-semibold">{headings[loc]}</H>
             <dl className="divide-y divide-border">
               {list.map((p) => (
                 <div key={p.name} className="py-3.5">
@@ -31,7 +31,7 @@ export function Parameters({ params }: { params: Param[] }) {
                     )}
                     {p.default !== undefined && (
                       <span className="text-xs text-muted-foreground">
-                        default: <code className="font-mono text-foreground/80">{p.default}</code>
+                        default: <code className="font-mono text-foreground/80">{String(p.default)}</code>
                       </span>
                     )}
                   </dt>

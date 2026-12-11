@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Produces a self-contained build in .next/standalone (handy for Docker).
-  // Remove this line if you deploy to Vercel or a similar platform only.
-  output: "standalone",
+  // Build a fully static site into `out/`: host it on any static host (Vercel, Netlify, GitHub Pages, S3, ...).
+  output: "export",
 };
 
 export default nextConfig;

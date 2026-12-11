@@ -9,10 +9,10 @@ Live example: https://api-docs-template.vercel.app/
 - **One file to edit.** Your whole site (sidebar and page) comes from `client/app/site-data.tsx`. It's typed, so your editor autocompletes fields and catches mistakes.
 - **Explanation left, code right.** Every section pairs prose, parameters and responses with code samples, stacked on small screens.
 - **Code samples that work.** Syntax highlighting is done at build time with [Shiki](https://shiki.style), so no highlighting JavaScript ships to the browser. Multiple languages become tabs, and readers' language choice (e.g. cURL) is remembered across the page.
-- **Endpoint basics built in.** Method badges for GET/POST/PUT/PATCH/DELETE, a copyable full URL, path/query/header/body parameters, and response status codes coloured by class.
+- **Endpoint basics built in.** Method badges for every HTTP method, a copyable full URL, path/query/header/body parameters, and response status codes coloured by class.
 - **Easy to navigate.** The sidebar highlights where you are, can be filtered (press <kbd>/</kbd>), and every heading has a copyable deep link.
 - **Dark mode, mobile and keyboard support.**
-- **Fully static.** `next build` prerenders the page; host it anywhere.
+- **Fully static.** `npm run build` exports plain HTML, CSS and JS to `client/out/`. Host it anywhere: Vercel, Netlify, GitHub Pages, S3, nginx.
 
 ## Quick start
 
@@ -71,8 +71,8 @@ Run these from `client/`:
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the dev server |
-| `npm run build` | Build for production |
-| `npm start` | Serve the production build |
+| `npm run build` | Build the static site into `out/` |
+| `npm run preview` | Serve `out/` locally to check the build |
 | `npm run lint` | Lint with ESLint |
 | `npm run typecheck` | Check types |
 

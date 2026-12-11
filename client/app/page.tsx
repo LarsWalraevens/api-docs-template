@@ -16,7 +16,7 @@ export default function Home() {
             item.kind === "group" ? <GroupSection key={item.id} group={item} /> : <DocSection key={item.id} item={item} />,
           )}
         </main>
-        <footer className="relative grid border-border xl:grid-cols-2">
+        <footer className="relative grid xl:grid-cols-2">
           <p className="px-5 py-10 text-sm text-muted-foreground sm:px-10 xl:px-12">
             Questions? Contact{" "}
             <a className="font-medium text-accent hover:underline" href={`mailto:${siteConfig.supportEmail}`}>

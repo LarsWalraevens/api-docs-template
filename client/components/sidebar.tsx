@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Menu, Search, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { NavEntry, NavLink } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { MethodBadge } from "./method-badge";
@@ -12,18 +12,48 @@ type Props = { nav: NavEntry[]; siteName: string };
 export function Sidebar({ nav, siteName }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const ids = useMemo(
-    () => nav.flatMap((e) => (e.type === "group" ? [e.id, ...e.items.map((i) => i.id)] : [e.link.id])),
+    // Only ids that have a sidebar link, so there's always something to highlight.
+    () => nav.flatMap((e) => (e.type === "group" ? e.items.map((i) => i.id) : [e.link.id])),
     [nav],
   );
   const active = useActiveSection(ids);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Close the drawer with Escape and stop the page behind it from scrolling.
+  /** Close the drawer and give focus back to the menu button. */
+  const dismiss = () => {
+    setMobileOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
+  // While the drawer is open: Escape closes it, Tab stays inside it, the page behind doesn't scroll.
   useEffect(() => {
     if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusables = drawerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input");
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    // Close when the window grows to desktop width (e.g. rotating a tablet).
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => desktop.matches && setMobileOpen(false);
+    desktop.addEventListener("change", onResize);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", onResize);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -43,6 +73,7 @@ export function Sidebar({ nav, siteName }: Props) {
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation"
@@ -57,15 +88,15 @@ export function Sidebar({ nav, siteName }: Props) {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+        <div ref={drawerRef} className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={dismiss} />
           <div id="mobile-nav" className="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-sidebar shadow-xl">
             <div className="flex h-14 items-center border-b border-border px-4">
               <Logo siteName={siteName} />
               <button
                 type="button"
                 autoFocus
-                onClick={() => setMobileOpen(false)}
+                onClick={dismiss}
                 aria-label="Close navigation"
                 className="ml-auto inline-flex size-8 items-center justify-center rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-accent"
               >
@@ -110,7 +141,7 @@ function NavTree({ nav, active, onNavigate }: { nav: NavEntry[]; active: string 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      if (e.key !== "/" || target.closest("input, textarea, [contenteditable]")) return;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || target.closest("input, textarea, [contenteditable]")) return;
       if (!inputRef.current?.offsetParent) return; // not visible (other breakpoint)
       e.preventDefault();
       inputRef.current.focus();
@@ -179,14 +210,15 @@ function NavGroup({
 }) {
   const [open, setOpen] = useState(true);
   const expanded = open || forceOpen;
-  const listId = `nav-group-${group.id}`;
+  const listId = useId();
 
   return (
     <li className="pt-4">
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => !forceOpen && setOpen(!open)}
         aria-expanded={expanded}
+        aria-disabled={forceOpen || undefined}
         aria-controls={listId}
         className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-left text-xs font-semibold tracking-wide text-muted-foreground uppercase hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
       >

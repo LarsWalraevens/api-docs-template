@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS";
 
 /** One code sample. `lang` is any language Shiki knows (json, bash, ts, csharp, python, ...). */
 export type CodeSample = {
@@ -23,7 +23,7 @@ export type Param = {
   in: ParamLocation;
   type: string;
   required?: boolean;
-  default?: string;
+  default?: string | number | boolean;
   description: ReactNode;
 };
 

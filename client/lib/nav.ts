@@ -18,12 +18,25 @@ export function buildNav(docs: DocItem[]): NavEntry[] {
   );
 }
 
+/** Ids used by the page itself. */
+const RESERVED_IDS = new Set(["content"]);
+
+/** Catches authoring mistakes at build time with a readable message. */
 function assertUniqueIds(docs: DocItem[]) {
   const seen = new Set<string>();
   const all = docs.flatMap((item) => (item.kind === "group" ? [item, ...item.items] : [item]));
-  for (const { id } of all) {
+  for (const item of all) {
+    const { id } = item;
     if (!/^[a-z0-9][a-z0-9-_]*$/i.test(id)) throw new Error(`site-data: id "${id}" must be URL-safe (letters, digits, - and _).`);
+    if (RESERVED_IDS.has(id)) throw new Error(`site-data: id "${id}" is reserved by the page. Pick another id.`);
     if (seen.has(id)) throw new Error(`site-data: duplicate id "${id}". Every section needs a unique id.`);
     seen.add(id);
+
+    if (item.kind === "group") continue;
+    for (const group of item.code ?? []) {
+      const labels = group.samples.map((s) => s.label);
+      const dup = labels.find((l, i) => labels.indexOf(l) !== i);
+      if (dup) throw new Error(`site-data: "${id}" has two samples labelled "${dup}" in the "${group.title}" card. Tab labels must be unique.`);
+    }
   }
 }
