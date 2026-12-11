@@ -15,7 +15,8 @@ import { siteConfig } from "./site-config";
  *   { kind: "group",    id, title, items: [articles / endpoints] }   collapsible group
  *
  * - `id` must be unique and URL-safe; it becomes the link (#id).
- * - `content` / `description` take JSX: <p>, <ul>, <code>, <a>, <h4> and <Callout> are styled for you.
+ * - `content` / `description` take JSX: <p>, <ul>, <code>, <a>, <h3>/<h4> and <Callout> are styled for you.
+ *   For sub-headings use <h3> in top-level sections and <h4> inside groups.
  * - `code` is a list of cards on the right. Several samples in one card become tabs.
  *   Use the same tab labels everywhere (e.g. "cURL", "JavaScript", "C#"): readers'
  *   choice is remembered across all cards. `lang` is any language Shiki supports.
@@ -81,11 +82,11 @@ export const docs: DocItem[] = [
           The Acme API lets your application manage applicants and connect them to your company. It&apos;s a REST API with
           predictable, resource-oriented URLs. It accepts and returns JSON and uses standard HTTP status codes.
         </p>
-        <h4>Base URL</h4>
+        <h3>Base URL</h3>
         <p>
           All endpoints are relative to <code>{base}</code>.
         </p>
-        <h4>Feedback</h4>
+        <h3>Feedback</h3>
         <p>
           We want integrating with our API to be seamless. If you have questions, comments or ideas, contact{" "}
           <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.

@@ -16,13 +16,22 @@ const EVENT = "api-docs:tab-preference";
 
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
-  window.addEventListener("storage", cb);
+  // Another tab changed the preference: drop the in-memory copy and re-read storage.
+  const onStorage = () => {
+    memory = null;
+    cb();
+  };
+  window.addEventListener("storage", onStorage);
   return () => {
     window.removeEventListener(EVENT, cb);
-    window.removeEventListener("storage", cb);
+    window.removeEventListener("storage", onStorage);
   };
 }
+// In-memory copy, so tab switching still works when storage is blocked (e.g. strict privacy settings).
+let memory: string | null = null;
+
 function readRaw() {
+  if (memory !== null) return memory;
   try {
     return localStorage.getItem(KEY);
   } catch {
@@ -39,8 +48,9 @@ function parse(raw: string | null): string[] {
 }
 function remember(label: string) {
   const list = [label, ...parse(readRaw()).filter((l) => l !== label)].slice(0, 20);
+  memory = JSON.stringify(list);
   try {
-    localStorage.setItem(KEY, JSON.stringify(list));
+    localStorage.setItem(KEY, memory);
   } catch {}
   window.dispatchEvent(new Event(EVENT));
 }

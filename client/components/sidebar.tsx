@@ -30,7 +30,9 @@ export function Sidebar({ nav, siteName }: Props) {
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      // Escape in a filled-in filter just clears it (the browser does that); otherwise close.
+      const inFilledInput = e.target instanceof HTMLInputElement && e.target.value !== "";
+      if (e.key === "Escape" && !inFilledInput) {
         setMobileOpen(false);
         menuButtonRef.current?.focus();
       }
@@ -92,7 +94,7 @@ export function Sidebar({ nav, siteName }: Props) {
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={dismiss} />
           <div id="mobile-nav" className="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col bg-sidebar shadow-xl">
             <div className="flex h-14 items-center border-b border-border px-4">
-              <Logo siteName={siteName} />
+              <Logo siteName={siteName} onClick={() => setMobileOpen(false)} />
               <button
                 type="button"
                 autoFocus
@@ -111,9 +113,9 @@ export function Sidebar({ nav, siteName }: Props) {
   );
 }
 
-function Logo({ siteName }: { siteName: string }) {
+function Logo({ siteName, onClick }: { siteName: string; onClick?: () => void }) {
   return (
-    <a href="#" className="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-accent">
+    <a href="#" onClick={onClick} className="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-accent">
       {/* Replace with your own logo, e.g. <Image src="/logo.svg" ... /> */}
       <span className="grid size-7 place-items-center rounded-lg bg-accent text-xs font-bold text-accent-foreground" aria-hidden>
         {siteName.charAt(0)}

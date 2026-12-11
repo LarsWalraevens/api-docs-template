@@ -80,6 +80,7 @@
   .prose-docs > * + * {
     @apply mt-4;
   }
+  .prose-docs h3,
   .prose-docs h4 {
     @apply mt-8 text-base font-semibold text-foreground;
   }

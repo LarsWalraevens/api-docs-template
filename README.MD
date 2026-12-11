@@ -12,7 +12,7 @@ Live example: https://api-docs-template.vercel.app/
 - **Endpoint basics built in.** Method badges for every HTTP method, a copyable full URL, path/query/header/body parameters, and response status codes coloured by class.
 - **Easy to navigate.** The sidebar highlights where you are, can be filtered (press <kbd>/</kbd>), and every heading has a copyable deep link.
 - **Dark mode, mobile and keyboard support.**
-- **Fully static.** `npm run build` exports plain HTML, CSS and JS to `client/out/`. Host it anywhere: Vercel, Netlify, GitHub Pages, S3, nginx.
+- **Fully static.** `npm run build` exports plain HTML, CSS and JS to `client/out/`. Host it anywhere: Vercel, Netlify, GitHub Pages, S3, nginx. Serving from a sub-folder (like a GitHub Pages project site)? Set `basePath` in `client/next.config.ts`.
 
 ## Quick start
 
@@ -54,7 +54,7 @@ Open http://localhost:3000.
 ```
 
 - `id` must be unique and URL-safe; it becomes the section's link (`#get-user`). The build fails with a clear message if two ids clash.
-- `content` and `description` accept JSX. `<p>`, `<ul>`, `<code>`, `<a>` and `<h4>` are styled for you, and `<Callout>` adds an info or warning box.
+- `content` and `description` accept JSX. `<p>`, `<ul>`, `<code>`, `<a>`, `<h3>` and `<h4>` are styled for you (use `<h3>` for sub-headings in top-level sections, `<h4>` inside groups), and `<Callout>` adds an info or warning box.
 - Responses with a standard status code get a default description; pass `description` to override it, or `tone` to colour a custom code.
 - All field types are documented in `client/lib/types.ts`. Hover a field in your editor to read them.
 

@@ -17,7 +17,7 @@ export function DocSection({ item, level = "h2" }: { item: Article | Endpoint; l
   const hasCode = !!item.code?.some((g) => g.samples.length > 0);
 
   return (
-    <section id={item.id} aria-label={item.title} className="relative grid scroll-mt-20 lg:scroll-mt-4 xl:grid-cols-2">
+    <section id={item.id} className="relative grid scroll-mt-20 lg:scroll-mt-4 xl:grid-cols-2">
       <div
         className={cn(
           "min-w-0 px-5 pt-12 sm:px-10 xl:border-b xl:border-border xl:px-12 xl:pb-14",
@@ -61,7 +61,7 @@ function EndpointBody({ endpoint: e, subheading }: { endpoint: Endpoint; subhead
       {e.description && <div className="prose-docs mt-5">{e.description}</div>}
       {e.params && e.params.length > 0 && <Parameters params={e.params} heading={subheading} />}
       {e.responses && e.responses.length > 0 && (
-        <Responses responses={e.responses} heading={subheading} supportFor={e.supportLink ? e.title : undefined} />
+        <Responses responses={e.responses} method={e.method} heading={subheading} supportFor={e.supportLink ? e.title : undefined} />
       )}
     </>
   );

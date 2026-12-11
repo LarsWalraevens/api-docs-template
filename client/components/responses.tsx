@@ -40,12 +40,16 @@ function toneFor(status: number | string): StatusTone {
 export function Responses({
   responses,
   supportFor,
+  method,
   heading: H = "h4",
 }: {
   responses: ResponseStatus[];
   supportFor?: string;
+  method?: string;
   heading?: "h3" | "h4";
 }) {
+  const fallback = (status: number | string) =>
+    method === "HEAD" && String(status) === "200" ? "Success. Only headers are returned; HEAD responses have no body." : defaults[String(status)];
   return (
     <div className="mt-8">
       <H className="border-b border-border pb-2 text-sm font-semibold">Responses</H>
@@ -60,7 +64,7 @@ export function Responses({
             >
               {r.status}
             </span>
-            <div className="prose-docs min-w-0 text-sm text-muted-foreground">{r.description ?? defaults[String(r.status)]}</div>
+            <div className="prose-docs min-w-0 text-sm text-muted-foreground">{r.description ?? fallback(r.status) ?? "—"}</div>
           </li>
         ))}
       </ul>
