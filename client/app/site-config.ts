@@ -7,7 +7,6 @@ export type SiteConfig = {
   description: string;
   baseUrl: string;
   supportEmail: string;
-  repoUrl?: string;
 };
 
 export const siteConfig: SiteConfig = {
@@ -18,6 +17,4 @@ export const siteConfig: SiteConfig = {
   baseUrl: "https://api.example.com/v1",
   /** Used by "report an issue" links on endpoints that set `supportLink`. */
   supportEmail: "support@example.com",
-  /** Optional link shown in the footer. Remove it to hide the link. */
-  repoUrl: "https://github.com/LarsWalraevens/api-docs-template",
 };
