@@ -1,99 +1,108 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
- 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+@import "tailwindcss";
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
- 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
- 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
- 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
- 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
- 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
- 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+@custom-variant dark (&:where(.dark, .dark *));
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
- 
-    --radius: 0.5rem;
-  }
- 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
- 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
- 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
- 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
- 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
- 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
- 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
- 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-  }
+/* ---------- Theme tokens: change these to rebrand the whole site ---------- */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.02 265);
+  --muted: oklch(0.967 0.004 265);
+  --muted-foreground: oklch(0.5 0.02 265);
+  --border: oklch(0.92 0.006 265);
+  --accent: oklch(0.52 0.21 268);
+  --accent-foreground: oklch(0.99 0 0);
+  --sidebar: oklch(0.985 0.003 265);
+
+  /* The code column is dark in both themes */
+  --code: oklch(0.21 0.018 265);
+  --code-panel: oklch(0.17 0.015 265);
+  --code-border: oklch(0.3 0.018 265);
+  --code-foreground: oklch(0.93 0.008 265);
+  --code-muted: oklch(0.7 0.02 265);
 }
- 
+
+.dark {
+  --background: oklch(0.17 0.012 265);
+  --foreground: oklch(0.95 0.005 265);
+  --muted: oklch(0.22 0.012 265);
+  --muted-foreground: oklch(0.7 0.015 265);
+  --border: oklch(0.28 0.012 265);
+  --accent: oklch(0.72 0.15 268);
+  --accent-foreground: oklch(0.17 0.02 265);
+  --sidebar: oklch(0.155 0.012 265);
+
+  --code: oklch(0.135 0.01 265);
+  --code-panel: oklch(0.11 0.008 265);
+  --code-border: oklch(0.25 0.012 265);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-code: var(--code);
+  --color-code-panel: var(--code-panel);
+  --color-code-border: var(--code-border);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-muted: var(--code-muted);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 @layer base {
-  * {
-    @apply border-border break-words;
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   body {
-    @apply bg-background text-foreground;
-  }
-
-  .link {
-    @apply underline hover:opacity-50 !text-cyan-600
-  }
-
-  b {
-    @apply font-semibold
+    @apply bg-background font-sans text-foreground antialiased;
   }
 }
 
-.request-box {
-  @apply bg-slate-100 rounded border border-gray-200 shadow-[0_0px_6px_0px_rgba(0,0,0,0.1)] p-5 border-l-4 border-l-gray-500
-}
-.request-box h4 {
-  @apply !mb-5
-}
+/* ---------- Long-form content written in site-data.tsx ---------- */
+@layer components {
+  .prose-docs {
+    @apply leading-7;
+  }
+  .prose-docs > * + * {
+    @apply mt-4;
+  }
+  .prose-docs h3,
+  .prose-docs h4 {
+    @apply mt-8 text-base font-semibold text-foreground;
+  }
+  .prose-docs a {
+    @apply font-medium text-accent underline-offset-2 hover:underline;
+  }
+  .prose-docs strong {
+    @apply font-semibold text-foreground;
+  }
+  .prose-docs ul {
+    @apply list-disc space-y-1.5 pl-5 marker:text-muted-foreground;
+  }
+  .prose-docs ol {
+    @apply list-decimal space-y-1.5 pl-5 marker:text-muted-foreground;
+  }
+  .prose-docs :not(pre) > code {
+    @apply rounded border border-border bg-muted px-1 py-px font-mono text-[0.85em];
+  }
 
-.json-mark {
-  @apply !text-orange-600
-}
-
-#code-block code span{
- @apply !py-0.5 text-[0.9rem]
+  /* Shiki output */
+  .code-html pre {
+    @apply overflow-x-auto px-4 py-4 font-mono text-[0.8125rem] leading-6;
+    background: transparent !important;
+  }
 }
